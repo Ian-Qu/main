@@ -20,7 +20,7 @@ def cli() -> None:
 @cli.command()
 @click.argument("repo", type=click.Path(exists=True, file_okay=False, path_type=Path))
 @click.option("--out", "out_dir", type=click.Path(file_okay=False, path_type=Path), default=Path("findings"))
-@click.option("--min-lines", default=6, show_default=True, type=int)
+@click.option("--min-lines", default=3, show_default=True, type=int)
 @click.option("--similarity", default=0.90, show_default=True, type=float)
 def scan(repo: Path, out_dir: Path, min_lines: int, similarity: float) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -53,6 +53,8 @@ def generate_patch_from_edit(plan_path: Path, repo: Path, cluster_id: str, membe
 
 def apply_patch_file(patch_file: Path, repo: Path) -> None:
     patchset = patch_ng.fromfile(str(patch_file))
+    if patchset is False:
+        raise click.ClickException(f"Failed to parse patch: {patch_file}")
     ok = patchset.apply(root=str(repo))
     if not ok:
         raise click.ClickException(f"Failed to apply patch: {patch_file}")
